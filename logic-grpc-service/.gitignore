@@ -1,0 +1,16 @@
+config.json
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+go.work
+vendor/
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
