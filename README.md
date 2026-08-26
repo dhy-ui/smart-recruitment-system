@@ -1,5 +1,7 @@
 # 智能招聘系统
 
+> 项目于 2026.05—2026.06 在 WPS 校企课程内部 GitLab 完成开发与提交，2026.08 完成敏感配置清理、依赖整理并迁移到 GitHub 公开展示；历史提交保留原作者与原始时间。
+
 ## 项目简介
 
 基于 gRPC 两层服务架构的智能招聘系统，包含 HR 管理端和候选人用户端两套独立前端，后端采用 Web 网关层 + Logic 业务层的微服务架构，通过 gRPC 进行跨服务通信。
@@ -35,7 +37,6 @@
 ## 项目结构
 
 ```
-final_homework/
 ├── hr-frontend/          # HR 管理端前端
 ├── user-frontend/        # 候选人用户端前端
 ├── web-gin-service/      # Web Gin 网关服务
@@ -58,7 +59,7 @@ CREATE DATABASE IF NOT EXISTS recruitment_system DEFAULT CHARACTER SET utf8mb4 C
 
 ### 2. 配置 Logic 服务
 
-编辑 `logic-grpc-service/config.json`：
+复制 `logic-grpc-service/config.example.json` 为 `logic-grpc-service/config.json`，再填写本地配置：
 
 ```json
 {
@@ -87,7 +88,7 @@ CREATE DATABASE IF NOT EXISTS recruitment_system DEFAULT CHARACTER SET utf8mb4 C
 
 ### 3. 配置 Web 服务
 
-编辑 `web-gin-service/config.json`：
+复制 `web-gin-service/config.example.json` 为 `web-gin-service/config.json`，并保持 JWT 密钥与 Logic 服务一致：
 
 ```json
 {
@@ -103,22 +104,22 @@ CREATE DATABASE IF NOT EXISTS recruitment_system DEFAULT CHARACTER SET utf8mb4 C
 
 ```powershell
 # 1. 启动 Logic gRPC 服务（终端1）
-cd final_homework\logic-grpc-service
+cd logic-grpc-service
 go mod tidy
 go run main.go
 
 # 2. 启动 Web Gin 网关服务（终端2）
-cd final_homework\web-gin-service
+cd web-gin-service
 go mod tidy
 go run main.go
 
 # 3. 启动 HR 管理端前端（终端3）
-cd final_homework\hr-frontend
+cd hr-frontend
 npm install
 npm run dev
 
 # 4. 启动候选人用户端前端（终端4）
-cd final_homework\user-frontend
+cd user-frontend
 npm install
 npm run dev
 ```

@@ -1,0 +1,24 @@
+{
+  "server": {
+    "port": ":9001"
+  },
+  "database": {
+    "dsn": "root:change-me@tcp(127.0.0.1:3306)/recruitment_system?charset=utf8mb4&parseTime=True&loc=Local"
+  },
+  "oss": {
+    "endpoint": "oss-cn-hangzhou.aliyuncs.com",
+    "access_key_id": "your-access-key-id",
+    "access_key_secret": "your-access-key-secret",
+    "bucket_name": "your-private-bucket",
+    "region": "cn-hangzhou"
+  },
+  "ai": {
+    "api_key": "your-model-api-key",
+    "model": "your-model-name",
+    "base_url": "https://ark.cn-beijing.volces.com/api/v3"
+  },
+  "jwt": {
+    "secret": "replace-with-a-random-secret",
+    "expire": 24
+  }
+}

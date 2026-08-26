@@ -3,6 +3,7 @@ node_modules/
 
 # Build output
 dist/
+.cache/
 
 # IDE
 .vscode/
@@ -24,4 +25,3 @@ config.json
 *.dylib
 *.test
 *.out
-go.sum

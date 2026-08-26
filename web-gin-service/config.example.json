@@ -1,0 +1,11 @@
+{
+  "server": {
+    "port": ":8080"
+  },
+  "grpc": {
+    "logic_addr": "127.0.0.1:9001"
+  },
+  "jwt": {
+    "secret": "replace-with-the-same-random-secret"
+  }
+}
